@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Grammar Club · Present Simple &amp; Present Continuous</title>
+<link rel="stylesheet" href="lodge.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><span class="brand">❄ WINTER GRAMMAR CLUB</span><div class="row"><button type="button" class="plain" id="global-menu">Menu</button><button type="button" class="plain" id="open-profiles">Players</button><span id="total" class="muted"></span><button type="button" class="plain" id="fullscreen" hidden>⛶ Full screen</button></div></div></header>
+<main class="wrap">
+<section id="home">
+<div class="hero">
+  <div class="lodge-sign">
+    <h1>Winter Grammar Club</h1>
+    <p class="hero-tenses">Present Simple &amp; Present Continuous</p>
+  </div>
+</div>
+<div class="menu-board">
+  <div class="row"><h2>Выбери раунд</h2><span class="muted" id="task-count"></span></div>
+  <p id="player-label" class="muted" aria-live="polite"></p>
+  <div id="rounds" class="grid"></div>
+  <nav id="menu-pages" class="row" aria-label="Страницы раундов" hidden><button type="button" class="plain" id="menu-prev" aria-label="Предыдущая страница">←</button><span id="menu-page" aria-live="polite"></span><button type="button" class="plain" id="menu-next" aria-label="Следующая страница">→</button></nav>
+</div>
+</section>
+<section id="play" class="panel" hidden></section>
+<dialog id="profiles" aria-labelledby="profiles-title">
+<div class="row"><h2 id="profiles-title">Игроки и команды</h2><form method="dialog"><button class="plain" type="submit">Закрыть</button></form></div>
+<form id="player-form"><label for="player-name">Имя ученика или название команды</label><div class="row"><input id="player-name" maxlength="60" required autocomplete="off"><button type="submit" class="primary">Добавить</button></div></form>
+<label for="player-list">Выбрать игрока</label><select id="player-list"></select>
+<p id="player-status" class="muted" aria-live="polite"></p>
+<div class="row"><button type="button" class="plain" id="save-player">Сохранить</button><button type="button" class="plain" id="reset-player">Сбросить результат</button></div>
+<div id="confirm-reset" hidden><p>Удалить результат и незавершённые раунды выбранного игрока?</p><div class="row"><button type="button" class="plain" id="cancel-reset">Отмена</button><button type="button" class="plain" id="apply-reset">Да, сбросить</button></div></div>
+</dialog>
+<dialog id="grammar" aria-labelledby="grammar-title"><div class="row"><h2 id="grammar-title">Шпаргалка</h2><form method="dialog"><button class="plain" type="submit">Закрыть</button></form></div>
+<div class="rules"><table>
+<thead><tr><th>Форма</th><th>Present Simple</th><th>Present Continuous</th></tr></thead>
+<tbody><tr><th>Когда?</th><td>Привычки и регулярные действия</td><td>Действия в процессе</td></tr>
+<tr><th>Маркеры</th><td>usually, often, sometimes, every day, on Mondays</td><td>now, right now, at the moment, Look!, Listen!</td></tr>
+<tr><th>+</th><td>I skate. / She skates.</td><td>I am skating. / She is skating.</td></tr>
+<tr><th>−</th><td>I don’t skate. / She doesn’t skate.</td><td>I’m not skating. / She isn’t skating.</td></tr>
+<tr><th>?</th><td>Do you skate? / Does she skate?</td><td>Are you skating? / Is she skating?</td></tr></tbody></table>
+<p class="hint muted">Маркеры подсказывают время. Сначала определи по смыслу, говорим ли мы о привычке или о действии в процессе.</p></div></dialog>
+</main>
+<footer class="wrap muted row"><button type="button" class="plain" id="open-grammar">Шпаргалка</button><a href="https://vk.ru/speaky_swan" target="_blank" rel="noopener noreferrer">Автор @speaky_swan</a></footer>
+</body></html>
