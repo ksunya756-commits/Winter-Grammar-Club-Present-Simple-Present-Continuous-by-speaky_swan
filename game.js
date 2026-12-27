@@ -242,6 +242,7 @@ function mergeSpeakingProgress(player) {
   };
   delete player.rounds[oldSpeakingIndex];
 }
+const cover = document.querySelector("#cover");
 const home = document.querySelector("#home");
 const play = document.querySelector("#play");
 const roundList = document.querySelector("#rounds");
@@ -303,6 +304,7 @@ function renderHome() {
   storeProgress();
   session = null;
   screen = "menu";
+  cover.hidden = true;
   play.hidden = true;
   home.hidden = false;
   renderMenuPage();
@@ -551,7 +553,7 @@ play.addEventListener("click", event => {
 document.querySelector("#task-count").textContent =
   menuRounds.length + " раундов · " + rounds.reduce((count, round) => count + round.items.length, 0) + " заданий";
 updateTotal();
-renderHome();
+storeProgress();
 window.addEventListener("resize", () => {
   if (!home.hidden) renderMenuPage();
 });
@@ -596,6 +598,10 @@ function selectPlayer(id) {
 }
 
 document.querySelector("#global-menu").addEventListener("click", returnToMenu);
+document.querySelector("#play-cover").addEventListener("click", () => {
+  renderHome();
+  roundList.querySelector("button")?.focus({preventScroll:true});
+});
 document.querySelector("#open-profiles").addEventListener("click", () => {
   storeProgress();
   renderProfiles();

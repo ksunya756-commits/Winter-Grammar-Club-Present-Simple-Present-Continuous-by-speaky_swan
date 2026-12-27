@@ -10,7 +10,12 @@
 <body>
 <header><div class="wrap bar"><span class="brand">❄ WINTER GRAMMAR CLUB</span><div class="row"><button type="button" class="plain" id="global-menu">Menu</button><button type="button" class="plain" id="open-profiles">Players</button><span id="total" class="muted"></span><button type="button" class="plain" id="fullscreen" hidden>⛶ Full screen</button></div></div></header>
 <main class="wrap">
-<section id="home">
+<section id="cover" aria-labelledby="cover-title">
+  <h1 class="visually-hidden" id="cover-title">Winter Grammar Club · Present Simple &amp; Present Continuous</h1>
+  <div class="cover-frame"><img src="art/cover.png" width="1536" height="1024" alt="" fetchpriority="high"></div>
+  <button type="button" class="primary cover-play" id="play-cover"><span aria-hidden="true">❄</span> Play <span aria-hidden="true">❄</span></button>
+</section>
+<section id="home" hidden>
 <div class="hero">
   <div class="lodge-sign">
     <h1>Winter Grammar Club</h1>
